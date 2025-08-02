@@ -50,6 +50,10 @@
   #include <Security/SecureTransportPriv.h>
 #endif
 
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
+
 #pragma mark - Constants
 
 #define kSocketEvents ((CFOptionFlags)(kCFSocketReadCallBack | kCFSocketConnectCallBack | kCFSocketWriteCallBack))

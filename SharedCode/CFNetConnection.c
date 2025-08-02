@@ -51,6 +51,9 @@
 static CONST_STRING_DECL(_kCFNetConnectionDescribeFormat, "%@:%d")
 #endif	/* __CONSTANT_CFSTRINGS__ */
 
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
 
 struct __CFNetConnectionCacheKey {
     CFStringRef host;

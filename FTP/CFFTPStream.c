@@ -52,6 +52,10 @@
 #include <ws2tcpip.h>
 #define SOCK_MAXADDRLEN 255
 
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
+
 // Sockets and fds are not interchangeable on Win32, and have different error codes.
 // These redefines assumes that in this file we only apply this error constant to socket ops.
 #undef ENOTCONN
@@ -574,6 +578,9 @@ extern void _CFSocketStreamCreatePair(CFAllocatorRef alloc, CFStringRef host, UI
 
 static CFMutableDictionaryRef gFTPConnectionTimeouts = NULL;
 static CFNetConnectionCacheRef gFTPConnectionCache = NULL;
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
 static CFSpinLock_t gFTPSpinLock = 0;
 static _CFNetConnectionCallBacks* _kFTPConnectionCallBacks = NULL;
 

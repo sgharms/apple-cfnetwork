@@ -41,6 +41,9 @@
 #include <nameser.h>
 #endif
 
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
 
 #if 0
 #pragma mark -

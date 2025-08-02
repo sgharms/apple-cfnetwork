@@ -71,6 +71,10 @@ static CONST_STRING_DECL(_kCFHTTPStreamConnectionKeepAlive, "keep-alive")
 static CONST_STRING_DECL(_kCFHTTPStreamConnectionClose, "close")
 #endif	/* __CONSTANT_CFSTRINGS__ */
 
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
+
 CONST_STRING_DECL(_kCFStreamPropertyHTTPSProxyHoldYourFire, "_kCFStreamPropertyHTTPSProxyHoldYourFire")
 
 // For now, don't allow this -- REW, 4/24/01

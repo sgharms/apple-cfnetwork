@@ -108,6 +108,10 @@
 
 #endif /* __MACH__ */
 
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
+
 #pragma mark - ---- Declarations ----
 #pragma mark - Constants
 

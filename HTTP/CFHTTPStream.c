@@ -55,6 +55,10 @@
 
 #endif
 
+#if defined(__FreeBSD__)
+typedef int CFSpinLock_t;
+#endif
+
 #define BUF_SIZE (2048)
 
 #define HAVE_SENT_REQUEST_HEADERS (0)
