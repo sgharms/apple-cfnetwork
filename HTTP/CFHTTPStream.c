@@ -36,7 +36,7 @@
 #if defined(__MACH__)
 #include <SystemConfiguration/SCSchemaDefinitions.h> /* For the HTTP proxy keys */
 #endif
-#if defined(__MACH__) || defined (__linux__)
+#if defined(__MACH__) || defined (__linux__) || defined (__FreeBSD__)
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
