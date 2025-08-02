@@ -144,6 +144,8 @@ static CONST_STRING_DECL(_kCFHostBlockingMode, "_kCFHostBlockingMode") static CO
 
 #if defined(__linux__)
   #define __kCFHostLinuxSignalFdSignal ((int)SIGRTMIN + 11)
+#elif defined(__FreeBSD__)
+#define __kCFHostFreeBSDSignalFdSignal ((int)SIGRTMIN + 12)
 #endif
 
 #pragma mark - CFHost struct
@@ -1015,6 +1017,8 @@ CFTypeRef _CreateMasterAddressLookup(CFStringRef name, CFHostInfoType info, CFTy
   result = _CreateMasterAddressLookup_Mach(name, info, context, error);
 #elif defined(__linux__)
   result = _CreateMasterAddressLookup_Linux(name, info, context, error);
+#elif defined(__FreeBSD__)
+  result = _CreateMasterAddressLookup_FreeBSD(name, info, context, error);
 #else
   #error "No Linux primary getaddrinfo/gethostbyname DNS lookup implementation!"
 #endif /* __MACH__ || __linux__ */
@@ -1444,6 +1448,43 @@ CFMachPortRef _CreateMasterAddressLookup_Mach(CFStringRef name, CFHostInfoType i
 }
 #endif /* defined(__MACH__) */
 
+#if defined(__FreeBSD__)
+CFFileDescriptorRef _CreateMasterAddressLookup_FreeBSD(CFStringRef name, CFHostInfoType info, CFTypeRef context, CFStreamError* error)
+{
+  const CFAllocatorRef allocator = CFGetAllocator(name);
+  UInt8*               buffer;
+  const int            signal = __kCFHostFreeBSDSignalFdSignal;
+  CFFileDescriptorRef  result = NULL;
+  int                  status;
+
+  // Create a CFString representation of the lookup by converting it
+  // into a null-terminated C string buffer consumable by
+  // getaddrinfo_a.
+  buffer = _CFStringToCStringWithError(name, error);
+  __Require(buffer != NULL, done);
+
+  // Create the CFFileDescriptor-based lookup source that will
+  // handle the I/O for the asynchronous getaddrinfo_a call.
+  result = _CreateAddressLookupSource_Linux(signal, context, error);
+  __Require_Action(result != NULL, done, CFAllocatorDeallocate(allocator, buffer));
+
+  status = _CreateAddressLookupRequest((const char*)buffer, info, signal, error);
+  if (status != 0) {
+    _HandleGetAddrInfoStatus(status, error, TRUE);
+
+    CFAllocatorDeallocate(allocator, buffer);
+    CFFileDescriptorInvalidate(result);
+    CFRelease(result);
+
+    result = NULL;
+  }
+
+done:
+
+  return result;
+}
+#endif
+
 #pragma mark - Name Lookup
 
 /* static */
@@ -1553,6 +1594,9 @@ CFTypeRef _CreateDNSLookup(CFTypeRef thing, CFHostInfoType info, void* context, 
 #if defined(__MACH__)
   result = _CreateDNSLookup_Mach(thing, info, context, error);
 #elif defined(__linux__)
+  result = _CreateDNSLookup_Linux(thing, info, context, error);
+#elif defined(__FreeBSD__)
+#warning WIP migration
   result = _CreateDNSLookup_Linux(thing, info, context, error);
 #else
   #warning "_CreateDNSLookup() doesn't support this platform!"
