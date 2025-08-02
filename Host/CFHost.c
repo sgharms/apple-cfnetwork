@@ -110,6 +110,9 @@
 
 #if defined(__FreeBSD__)
 typedef int CFSpinLock_t;
+
+#include <netinet/in.h>
+#include <sys/socket.h>
 #endif
 
 #pragma mark - ---- Declarations ----
