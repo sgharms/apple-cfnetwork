@@ -102,7 +102,9 @@
   #include <netdb.h>
   #include <poll.h>
   #include <signal.h>
+#if !defined(__FreeBSD__)
   #include <sys/signalfd.h>
+#endif
   #include <sys/syscall.h>
   #include <unistd.h>
 
