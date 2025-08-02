@@ -2160,6 +2160,8 @@ CFHTTPAuthenticationRef CFHTTPAuthenticationCreateFromResponse(CFAllocatorRef al
             result->_preferred = current_scheme;
 #elif defined(__linux__)
 #warning "SPNEGO is not implemented on Linux"
+#elif defined(__FreeBSD__)
+#warning SPNEGO No-Op
 #else
 #error SPNEGO not supported, should be disabled on this platform
 #endif
