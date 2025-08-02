@@ -48,6 +48,10 @@
 #endif
 #include <netinet/in.h>
 
+#if defined(__FreeBSD__)
+#include <sys/socket.h>
+#include <netinet/in.h>
+#endif
 
 #if 0
 #pragma mark -
