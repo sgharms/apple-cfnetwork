@@ -70,6 +70,8 @@ __CFNetworkLoadFramework(const char* const framework_path) {
 #if defined(__WIN32__)
 typedef WSAAPI int (*getnameinfo_funcPtr)(const struct sockaddr*, socklen_t, char*, DWORD, char*, DWORD, int);
 WINBOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID pReserved);
+#elif defined(__FreeBSD__)
+typedef int (*getnameinfo_funcPtr)(const struct sockaddr *, socklen_t, char *, size_t, char *, size_t, int);
 #else
 typedef int (*getnameinfo_funcPtr)(const struct sockaddr *sa, socklen_t salen, char *node, socklen_t nodelen, char *service, socklen_t servicelen, int flags);
 #endif
