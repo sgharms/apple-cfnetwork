@@ -291,6 +291,28 @@ typedef void (*FreeNameInfoCallBack)(char* hostname, char* serv);
 
 #endif /* defined(__MACH__) */
 
+#if defined(__FreeBSD__)
+
+  #include <CoreFoundation/CFFileDescriptor.h>
+static CFFileDescriptorRef _CreateMasterAddressLookup_FreeBSD(CFStringRef name, CFHostInfoType info, CFTypeRef context, CFStreamError* error);
+static CFFileDescriptorRef _CreateDNSLookup_Linux(CFTypeRef thing, CFHostInfoType type, void* context, CFStreamError* error);
+
+static int                 _CreateAddressLookupRequest(const char* name, CFHostInfoType info, int signal, CFStreamError* error);
+static CFFileDescriptorRef _CreateAddressLookupSource_Linux(int signal, CFTypeRef context, CFStreamError* error);
+
+static void _MasterAddressLookupCallBack_Linux(CFFileDescriptorRef fdref, CFOptionFlags callBackTypes, void* info);
+
+static int           _CreateSignalFd(int signal, CFStreamError* error);
+static int           _SignalFdClearGetAddrInfoSignalWithHost(_CFHost* host);
+static int           _SignalFdClearSignalWithError(int signal, sigset_t* set, CFStreamError* error);
+static int           _SignalFdModifySignalWithError(int how, int signal, sigset_t* set, CFStreamError* error);
+static int           _SignalFdSetSignalWithError(int signal, sigset_t* set, CFStreamError* error);
+static struct gaicb* _SignalFdGetAddrInfoResult(CFFileDescriptorRef fdref);
+
+static CFFileDescriptorRef _CreateNameLookup_Linux(CFDataRef address, void* context, CFStreamError* error);
+
+#endif /* __FreeBSD__ */
+
 #pragma mark - Globals
 
 static _CFOnceLock _kCFHostRegisterClass = _CFOnceInitializer;
